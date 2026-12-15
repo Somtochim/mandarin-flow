@@ -1,0 +1,485 @@
+/* ============================================
+   Mandarin Flow — Kid-Friendly Animations
+   ============================================ */
+
+/* ---- Entrance Animations ---- */
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeScaleIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.3); }
+  60%  { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes dropBounce {
+  0%   { opacity: 0; transform: translateY(-30px) scale(0.8); }
+  50%  { opacity: 1; transform: translateY(4px) scale(1.04); }
+  70%  { transform: translateY(-2px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---- Looping / Attention Animations ---- */
+
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  15%      { transform: rotate(-6deg); }
+  30%      { transform: rotate(5deg); }
+  45%      { transform: rotate(-4deg); }
+  60%      { transform: rotate(2deg); }
+  75%      { transform: rotate(-1deg); }
+}
+
+@keyframes flameDance {
+  0%, 100% { transform: scaleY(1) rotate(0deg); }
+  25%      { transform: scaleY(1.12) rotate(-3deg); }
+  50%      { transform: scaleY(0.95) rotate(2deg); }
+  75%      { transform: scaleY(1.08) rotate(-2deg); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes rainbow {
+  0%   { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* ---- Celebration ---- */
+
+@keyframes xpBurst {
+  0%   { opacity: 1; transform: scale(0.5) translateY(0); }
+  40%  { opacity: 1; transform: scale(1.3) translateY(-8px); }
+  100% { opacity: 0; transform: scale(1.5) translateY(-24px); }
+}
+
+@keyframes starPop {
+  0%   { opacity: 0; transform: scale(0) rotate(0deg); }
+  50%  { opacity: 1; transform: scale(1.4) rotate(180deg); }
+  100% { opacity: 1; transform: scale(1) rotate(360deg); }
+}
+
+@keyframes correctFlash {
+  0%   { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.5); }
+  50%  { box-shadow: 0 0 0 10px rgba(5, 150, 105, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  10%, 50%, 90% { transform: translateX(-4px); }
+  30%, 70%  { transform: translateX(4px); }
+}
+
+@keyframes streakGlow {
+  0%, 100% { box-shadow: 0 0 6px rgba(251, 188, 4, 0.3); }
+  50%      { box-shadow: 0 0 18px rgba(251, 188, 4, 0.55); }
+}
+
+@keyframes confettiFall {
+  0%   { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translateY(85vh) rotate(720deg) scale(0.4); }
+}
+
+@keyframes emojiRain {
+  0%   { opacity: 1; transform: translateY(-20px) scale(1.2); }
+  100% { opacity: 0; transform: translateY(70vh) scale(0.6); }
+}
+
+/* ---- Apply classes ---- */
+
+.anim-fade-up {
+  animation: fadeSlideUp 0.4s ease-out both;
+}
+
+.anim-fade-down {
+  animation: fadeSlideDown 0.35s ease-out both;
+}
+
+.anim-scale-in {
+  animation: fadeScaleIn 0.35s ease-out both;
+}
+
+.anim-pop-in {
+  animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.anim-drop-bounce {
+  animation: dropBounce 0.5s ease-out both;
+}
+
+.anim-wiggle {
+  animation: wiggle 0.6s ease-in-out;
+}
+
+.anim-pulse {
+  animation: gentlePulse 2s ease-in-out infinite;
+}
+
+.anim-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.anim-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Staggered children entrance */
+.stagger-children > * {
+  animation: fadeSlideUp 0.4s ease-out both;
+}
+.stagger-children > *:nth-child(1)  { animation-delay: 0.04s; }
+.stagger-children > *:nth-child(2)  { animation-delay: 0.08s; }
+.stagger-children > *:nth-child(3)  { animation-delay: 0.12s; }
+.stagger-children > *:nth-child(4)  { animation-delay: 0.16s; }
+.stagger-children > *:nth-child(5)  { animation-delay: 0.20s; }
+.stagger-children > *:nth-child(6)  { animation-delay: 0.24s; }
+.stagger-children > *:nth-child(7)  { animation-delay: 0.28s; }
+.stagger-children > *:nth-child(8)  { animation-delay: 0.32s; }
+.stagger-children > *:nth-child(9)  { animation-delay: 0.36s; }
+.stagger-children > *:nth-child(10) { animation-delay: 0.40s; }
+.stagger-children > *:nth-child(11) { animation-delay: 0.44s; }
+.stagger-children > *:nth-child(12) { animation-delay: 0.48s; }
+.stagger-children > *:nth-child(n+13) { animation-delay: 0.52s; }
+
+/* Heatmap cell stagger pop-in */
+.heatmap-grid .heat-cell {
+  animation: fadeScaleIn 0.2s ease-out both;
+}
+.heatmap-col:nth-child(1) .heat-cell  { animation-delay: 0.02s; }
+.heatmap-col:nth-child(2) .heat-cell  { animation-delay: 0.04s; }
+.heatmap-col:nth-child(3) .heat-cell  { animation-delay: 0.06s; }
+.heatmap-col:nth-child(4) .heat-cell  { animation-delay: 0.08s; }
+.heatmap-col:nth-child(5) .heat-cell  { animation-delay: 0.10s; }
+.heatmap-col:nth-child(6) .heat-cell  { animation-delay: 0.12s; }
+.heatmap-col:nth-child(7) .heat-cell  { animation-delay: 0.14s; }
+.heatmap-col:nth-child(8) .heat-cell  { animation-delay: 0.16s; }
+.heatmap-col:nth-child(9) .heat-cell  { animation-delay: 0.18s; }
+.heatmap-col:nth-child(10) .heat-cell { animation-delay: 0.20s; }
+.heatmap-col:nth-child(11) .heat-cell { animation-delay: 0.22s; }
+.heatmap-col:nth-child(12) .heat-cell { animation-delay: 0.24s; }
+
+/* ---- Interactive micro-animations ---- */
+
+/* Brand seal gentle wobble on hover */
+.brand-seal {
+  transition: transform 0.3s ease;
+}
+.brand-seal:hover {
+  animation: wiggle 0.6s ease-in-out;
+}
+
+/* Flame icon dances when streak is active */
+.stat-pill.streak-active svg:first-child {
+  animation: flameDance 1.2s ease-in-out infinite;
+}
+
+/* Streak number glows when long streak */
+.streak-number {
+  transition: transform 0.3s ease;
+}
+.streak-number:hover {
+  animation: gentlePulse 0.8s ease-in-out;
+}
+
+/* Week dot completion pop */
+.week-dot.done {
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Streak active card glow */
+.stat-pill.streak-active {
+  animation: streakGlow 2.5s ease-in-out infinite;
+}
+
+/* Progress bar shimmer effect */
+.progress-fill {
+  background-size: 200% 100%;
+  background-image: linear-gradient(
+    90deg,
+    #4285f4 0%,
+    #34a853 25%,
+    #fbbc04 50%,
+    #ea4335 75%,
+    #4285f4 100%
+  );
+  animation: shimmer 2.8s linear infinite;
+}
+
+/* Lesson cards hover lift + floating effect */
+@keyframes cardLift {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(-8px) scale(1.015); }
+}
+
+@keyframes cardFloatBob {
+  0%, 100% { transform: translateY(-8px) scale(1.015); }
+  50%      { transform: translateY(-12px) scale(1.018); }
+}
+
+.lesson-card {
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease,
+              border-color 0.22s ease;
+  will-change: transform, box-shadow;
+}
+.lesson-card:hover:not(.locked) {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-float);
+  animation:
+    cardLift 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    cardFloatBob 2.6s ease-in-out 0.26s infinite;
+}
+.lesson-card:active:not(.locked) {
+  animation: none;
+  transform: translateY(-3px) scale(0.99);
+}
+
+/* Vocab cards entrance */
+.vocab-card {
+  animation: fadeSlideUp 0.4s ease-out both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.vocab-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Button press spring effect */
+.btn {
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.15s ease,
+              box-shadow 0.15s ease;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* Primary button attention pulse when idle */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.15);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.btn-primary:hover::after {
+  opacity: 1;
+}
+
+/* Quiz option hover bounce */
+.quiz-option {
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.14s ease,
+              background-color 0.14s ease;
+}
+.quiz-option:hover:not(:disabled) {
+  transform: translateX(4px) scale(1.01);
+}
+
+/* Correct answer celebration flash */
+.quiz-option.selected-correct {
+  animation: correctFlash 0.5s ease-out;
+}
+
+/* Wrong answer shake */
+.quiz-option.selected-wrong {
+  animation: wrongShake 0.4s ease-out;
+}
+
+/* Quiz feedback slide-up */
+.quiz-feedback {
+  animation: fadeSlideUp 0.35s ease-out both;
+}
+
+/* Summary badge star pop */
+.summary-badge {
+  animation: starPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Stat pills hover bounce */
+.stat-pill {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.stat-pill:hover {
+  transform: scale(1.06);
+}
+
+/* Tier badge entrance */
+.tier-badge {
+  animation: fadeSlideDown 0.3s ease-out both;
+}
+
+/* Tone pills playful hover */
+.tone-pill {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tone-pill:hover {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+/* Nav tab slide indicator */
+.nav-tab {
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.nav-tab:hover {
+  transform: translateY(-1px);
+}
+.nav-tab.active {
+  animation: fadeScaleIn 0.25s ease-out both;
+}
+
+/* Grammar box slide-in */
+.grammar-box {
+  animation: fadeSlideUp 0.4s ease-out both;
+  animation-delay: 0.15s;
+}
+
+/* Modal entrance */
+.modal-backdrop {
+  animation: fadeScaleIn 0.2s ease-out both;
+}
+.modal-card {
+  animation: dropBounce 0.4s ease-out both;
+}
+
+/* Char chip results pop-in stagger */
+.char-chip {
+  animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.char-chip:nth-child(1) { animation-delay: 0.05s; }
+.char-chip:nth-child(2) { animation-delay: 0.10s; }
+.char-chip:nth-child(3) { animation-delay: 0.15s; }
+.char-chip:nth-child(4) { animation-delay: 0.20s; }
+.char-chip:nth-child(5) { animation-delay: 0.25s; }
+.char-chip:nth-child(6) { animation-delay: 0.30s; }
+.char-chip:nth-child(7) { animation-delay: 0.35s; }
+.char-chip:nth-child(8) { animation-delay: 0.40s; }
+
+/* Mic button recording pulse */
+.mic-recording {
+  box-shadow: 0 0 0 0 rgba(200, 30, 30, 0.4);
+  animation: gentlePulse 1s ease-in-out infinite, correctFlash 1.2s ease-in-out infinite;
+}
+
+/* Voice box entrance */
+.voice-box,
+.voice-box-compact {
+  animation: fadeScaleIn 0.3s ease-out both;
+}
+
+/* Card & section entrance */
+.card {
+  animation: fadeSlideUp 0.35s ease-out both;
+}
+
+/* Topbar slide-down */
+.topbar {
+  animation: fadeSlideDown 0.4s ease-out both;
+}
+
+/* Streak grid entrance */
+.streak-grid {
+  animation: fadeSlideUp 0.45s ease-out both;
+}
+
+/* Flashcard stage entrance */
+.flashcard-stage {
+  animation: fadeScaleIn 0.4s ease-out both;
+}
+
+/* Player shell */
+.player-shell {
+  animation: fadeSlideUp 0.3s ease-out both;
+}
+
+/* ---- Celebration overlay ---- */
+
+.celebration-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -16px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall var(--fall-duration, 2.5s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+.emoji-piece {
+  position: absolute;
+  top: -30px;
+  font-size: 1.6rem;
+  animation: emojiRain var(--fall-duration, 3s) ease-in forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+/* ---- XP burst floating text ---- */
+
+.xp-burst-float {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--jade);
+  text-shadow: 0 2px 10px rgba(52, 168, 83, 0.38);
+  pointer-events: none;
+  z-index: 101;
+  animation: xpBurst 1.1s ease-out forwards;
+}
+
+/* ---- Reduce motion preference ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
